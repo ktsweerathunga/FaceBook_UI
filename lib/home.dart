@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
           SizedBox(height: 15,),
           //to give a fix use -> use SizedBox
           SizedBox(
-            height: 150,
+            height: 120,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: userStories.length,
@@ -108,7 +108,94 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 );
               },),
-          )
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: postData.length,
+              itemBuilder: (BuildContext context, int index) {
+                return Container(
+                  // additional decorations
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.1),
+                        spreadRadius: 2,
+                        blurRadius: 5,
+                        offset: Offset(0, 3), // changes position of shadow
+                      ),
+                    ],
+                  ),
+                  margin: const EdgeInsets.all(8.0),
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: CircleAvatar(
+                          backgroundImage: AssetImage(postData[index].avatarImagePath),
+                        ),
+                        title: Text(postData[index].userName),
+                        subtitle: Text(
+                          postData[index].timeAgo , 
+                          style: TextStyle(fontSize: 10, color: Colors.grey)),
+                        trailing: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(5.0),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                shape: BoxShape.circle,
+                                color: Colors.grey.shade200,
+                              ),
+                              child: Icon(
+                                Icons.star, color: Colors.blue)),
+                            SizedBox(width: 5),
+                            Container(
+                              padding: const EdgeInsets.all(5.0),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                shape: BoxShape.circle,
+                                color: Colors.grey.shade200,
+                              ),
+                              child: Icon(
+                                Icons.more_horiz, 
+                                color: Colors.blue)),
+                          ],
+                        ),
+                      ),
+                      // adding post content and image
+                      if (postData[index].postContent.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(postData[index].postContent),
+                        ),
+                      SizedBox(height: 5),
+                      if (postData[index].postImagePath.isNotEmpty)
+                        Image.asset(postData[index].postImagePath),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.thumb_up, color: Colors.blue, size: 16),
+                              SizedBox(width: 4),
+                              Text('${postData[index].comments} Comments'),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Icon(Icons.share, color: Colors.green, size: 16),
+                              SizedBox(width: 4),
+                              Text('${postData[index].shares} Shares'),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],)
+                );
+              },
+            ),
+          ),
         ]
       ),
     );
