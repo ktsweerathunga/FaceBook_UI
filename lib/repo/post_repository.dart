@@ -101,6 +101,37 @@ class PostRepository {
     }
   }
 
+  class CountryRepository{
+    //define the countriesList as a field to make it globally accessible
+    static final List<Country> countriesList = [
+      Country(name: 'United States', imageUrl: 'assets/profile/countries/country1.jpg',),
+      Country(name: 'United Kingdom', imageUrl: 'assets/profile/countries/country2.jpg',),
+      Country(name: 'Canada', imageUrl: 'assets/profile/countries/country3.jpg',),
+      Country(name: 'France', imageUrl: 'assets/profile/countries/country4.jpg',),
+      Country(name: 'Germany', imageUrl: 'assets/profile/countries/country5.jpg',),
+      Country(name: 'Italy', imageUrl: 'assets/profile/countries/country6.jpg',),
+      Country(name: 'Spain', imageUrl: 'assets/profile/countries/country7.jpg',),
+      Country(name: 'Australia', imageUrl: 'assets/profile/countries/country8.jpg',),
+      Country(name: 'New Zealand', imageUrl: 'assets/profile/countries/country9.jpg',),
+      Country(name: 'South Africa', imageUrl: 'assets/profile/countries/country10.jpg',),
+    ];
+
+    //method to retrieve the countries
+    static List<Country> getCountries() {
+      return countriesList;
+    }
+  }
+  
+
+
+
+  class Country {
+    final String name;
+    final String imageUrl;
+
+    Country({required this.name, required this.imageUrl});
+  }
+
 class PostData {
   final String userName;
   final String timeAgo;
